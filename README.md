@@ -1,19 +1,11 @@
 # Toko Trend Kita: Modern Offline-First POS
 
 <p align="center">
-  <img src="assets/screenshots/logo.png" alt="Logo Toko Trend Kita" width="160" />
+  <img src="assets/screenshots/logo.webp" alt="Logo Toko Trend Kita" width="160" />
 </p>
 
 <p align="center">
   <strong>Studi Kasus Rekayasa Perangkat Lunak: Membangun Aplikasi Kasir Ritel & Grosir Berbiaya Server Nol Rupiah, Tahan Mati Lampu, dan Sinkronisasi Multi-Perangkat.</strong>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Android%20%7C%20Web-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Platform" />
-  <img src="https://img.shields.io/badge/Architecture-Offline--First%20(Dexie%20IndexedDB)-blue?style=flat-square" alt="Architecture" />
-  <img src="https://img.shields.io/badge/Cloud%20Bridge-Google%20Apps%20Script-34A853?style=flat-square&logo=google-sheets&logoColor=white" alt="Cloud" />
-  <img src="https://img.shields.io/badge/Testing-Playwright%20E2E%20(44%20Passed)-45ba4b?style=flat-square" alt="Testing" />
-  <img src="https://img.shields.io/badge/Hardware-Bluetooth%20ESC%2FPOS%20Thermal-orange?style=flat-square" alt="Hardware" />
 </p>
 
 ---
@@ -47,17 +39,21 @@ Membangun aplikasi kasir Android *offline-first* dengan **biaya server Rp 0**. A
 
 ### A. Galeri Antarmuka Aplikasi
 
-| Lobby Kasir (Mode Tablet) | Dashboard Finansial Pemilik (Mode Gelap) |
+| Lobby Kasir (Mode Tablet) | Dashboard Finansial Pemilik (Mode Terang) |
 | :---: | :---: |
-| ![Lobby Kasir Tablet](assets/screenshots/02-kasir-lobby-tablet.png) | ![Dashboard Pemilik](assets/screenshots/03-owner-dashboard-analytics.png) |
+| ![Lobby Kasir Tablet](assets/screenshots/02-kasir-lobby-tablet.webp) | ![Dashboard Pemilik](assets/screenshots/03-owner-dashboard-analytics.webp) |
 
 | Pencetakan Struk Bluetooth | Pratinjau Struk Nota Kasir |
 | :---: | :---: |
-| ![Modal Printer Thermal](assets/screenshots/04-modal-printer-thermal.png) | ![Preview Struk Nota](assets/screenshots/05-preview-nota-struk.png) |
+| ![Modal Printer Thermal](assets/screenshots/04-modal-printer-thermal.webp) | ![Preview Struk Nota](assets/screenshots/05-preview-nota-struk.webp) |
 
 | Sinkronisasi Tarik Layar (Pull-to-Refresh) | Verifikasi Uji Otomatis (E2E Test) |
 | :---: | :---: |
-| ![Pull to Refresh](assets/screenshots/06-sinkronisasi-pull-to-refresh.png) | ![E2E Test Pass](assets/screenshots/08-e2e-testing-pass.png) |
+| ![Pull to Refresh](assets/screenshots/06-sinkronisasi-pull-to-refresh.webp) | ![E2E Test Pass](assets/screenshots/08-e2e-testing-pass.webp) |
+
+| Lobby Kasir (Mode Mobile) | |
+| :---: | :---: |
+| ![Lobby Kasir Mobile](assets/screenshots/01-kasir-lobby-mobile.png) | |
 
 ---
 
@@ -65,10 +61,10 @@ Membangun aplikasi kasir Android *offline-first* dengan **biaya server Rp 0**. A
 
 Untuk memastikan karyawan kasir baru dapat langsung mengoperasikan sistem dalam satu kali tonton, dibuatkan video panduan gerak berformat tablet dengan narasi audio natural dan efek suara taktil:
 
-- **File Video Lokal**: [`assets/demo/tutorial-kasir-tablet.mp4`](assets/demo/tutorial-kasir-tablet.mp4)
+- **Video Demo (GitHub Release)**: [Unduh `tutorial-kasir-tablet.mp4`](https://github.com/IlhamXkyo/toko-trend-kita-showcase/releases/download/v1.0.0-media/tutorial-kasir-tablet.mp4)
 - **Tangkapan Layar Pemutar Video di Dalam Aplikasi**:
   <br>
-  <img src="assets/screenshots/07-video-tutorial-modal.png" alt="Pemutar Video Panduan di Aplikasi" width="650" />
+  <img src="assets/screenshots/07-video-tutorial-modal.webp" alt="Pemutar Video Panduan di Aplikasi" width="650" />
 
 ---
 
@@ -121,8 +117,7 @@ Membangun aplikasi untuk lingkungan produksi toko fisik menghadapi banyak rintan
 
 ## 4. Arsitektur & Logika Sistem
 
-Untuk penjelasan mendalam mengenai alur data, diagram sequence, dan spesifikasi arsitektur *offline-first*, silakan baca dokumen terpisah:  
-👉 [**ARCHITECTURE.md**](ARCHITECTURE.md)
+Untuk penjelasan mendalam mengenai alur data, diagram sequence, dan spesifikasi arsitektur *offline-first*, silakan baca dokumen terpisah: [**ARCHITECTURE.md**](ARCHITECTURE.md).
 
 ### Ringkasan Tumpukan Teknologi:
 - **Frontend Core**: React, TypeScript, Tailwind CSS
@@ -139,8 +134,8 @@ Untuk penjelasan mendalam mengenai alur data, diagram sequence, dan spesifikasi 
 - **Operasional Penuh Tanpa Internet**: Transaksi kasir, cetak struk, dan pergerakan stok tetap bekerja 100% tanpa jaringan internet.
 - **Dua Portal Terproteksi PIN**:
   - *Portal Kasir*: Fokus pada kecepatan input transaksi dan pencarian barang.
-  - *Portal Pemilik (PIN 1234)*: Akses laporan omzet, HPP, laba kotor, margin profit, dan master stok.
-  - *PIN Khusus Karyawan (PIN 5678)*: Memungkinkan kasir menambah stok kulakan tanpa bisa mengintip data keuntungan toko.
+  - *Portal Pemilik*: Akses laporan omzet, HPP, laba kotor, margin profit, dan master stok (PIN dikonfigurasi saat onboarding).
+  - *Akses Khusus Karyawan*: Memungkinkan kasir menambah stok kulakan tanpa mengintip data keuntungan toko (PIN dikonfigurasi terpisah saat onboarding).
 - **Harga Grosir Otomatis**: Otomatis berpindah dari harga eceran ke harga grosir partai jika jumlah belanja memenuhi batas minimum kuantitas.
 - **Pencetakan Fleksibel**: Mendukung kertas thermal 58mm dan 80mm, kustomisasi nama toko, nomor telepon ganda, akun media sosial, serta catatan kaki struk.
 - **Pembersih Data Aman**: Fitur reset total data yang dilindungi PIN pemilik dengan pencegah kebangkitan data zombie.

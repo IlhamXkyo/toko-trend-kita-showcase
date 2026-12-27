@@ -92,9 +92,9 @@ Aplikasi mendukung printer kasir thermal ukuran 58mm dan 80mm melalui pendekatan
 Untuk mencegah kebocoran data sensitif operasional toko, antarmuka dibagi menjadi 3 tingkat wewenang:
 - **Kasir (Karyawan Harian)**:
   Hanya dapat membuka transaksi baru, mencari harga eceran/grosir, memasukkan belanjaan ke keranjang, dan mencetak nota. Kasir dilarang melihat modal barang (HPP) dan total laba harian.
-- **Restok Karyawan (Staff PIN: `5678`)**:
-  Karyawan kasir dapat menambah kuantitas stok fisik saat kiriman barang dagangan datang tanpa bisa membuka portal pemilik.
-- **Portal Pemilik Toko (Owner PIN: `1234`)**:
+- **Restok Karyawan (PIN Staf, dikonfigurasi saat onboarding)**:
+  Karyawan kasir dapat menambah kuantitas stok fisik saat kiriman barang dagangan datang tanpa membuka portal pemilik.
+- **Portal Pemilik Toko (PIN Pemilik, dikonfigurasi saat onboarding)**:
   Akses penuh ke dashboard finansial, grafik omzet harian/bulanan, perhitungan HPP, laba kotor, laba bersih, manajemen master stok barang, pengaturan identitas toko, serta fitur reset data darurat.
 
 ---
